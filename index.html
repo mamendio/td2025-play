@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>TowerDefense2025</title>
+    <!-- iOS home-screen app -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TD 2025">
+    <meta name="theme-color" content="#1a1420">
+    <link rel="apple-touch-icon" href="TemplateData/icon-180.png">
+    <link rel="icon" type="image/png" href="TemplateData/icon-180.png">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+  </head>
+  <body>
+    <!-- The container is inset by the iPhone safe area (notch / Dynamic Island / home indicator). -->
+    <div id="unity-container">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="unity-loading">
+        <div id="unity-loading-title">TowerDefense2025</div>
+        <div id="unity-progress"><div id="unity-progress-full"></div></div>
+      </div>
+      <div id="unity-warning"></div>
+      <div id="install-hint">Tap <b>Share</b> → <b>Add to Home Screen</b> to play full-screen and offline.</div>
+    </div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("ServiceWorker.js"); });
+      }
+
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#unity-loading");
+      var progressFull = document.querySelector("#unity-progress-full");
+      var warningBanner = document.querySelector("#unity-warning");
+
+      // Stop the browser from scrolling, zooming or showing the long-press menu over the game.
+      document.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+      canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+      // Suggest installing when opened in Safari (not yet a home-screen app).
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      var standalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+      if (isIOS && !standalone) {
+        var hint = document.querySelector("#install-hint");
+        hint.style.display = "block";
+        hint.addEventListener("click", function () { hint.style.display = "none"; });
+        setTimeout(function () { hint.style.display = "none"; }, 12000);
+      }
+
+      function unityShowBanner(msg, type) {
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == "error") div.style = "background: #c33; padding: 10px;";
+        else {
+          if (type == "warning") div.style = "background: #c90; padding: 10px;";
+          setTimeout(function () { warningBanner.removeChild(div); updateBannerVisibility(); }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/9086be443c8f4c7ae48ac178c44fc914.data.unityweb",
+        frameworkUrl: buildUrl + "/ce2d3d27103763803c5c6d49913e1510.framework.js.unityweb",
+        codeUrl: buildUrl + "/46561d414856b8798ade148e354f5c43.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "TowerDefense2025",
+        productVersion: "0.1.0",
+        showBanner: unityShowBanner,
+        // Phones report 3x pixel density; 2x looks the same at this art style and is much cheaper.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      };
+
+      loading.style.display = "flex";
+      var script = document.createElement("script");
+      script.src = buildUrl + "/27ab28b7e85b2bd488ad56b83f4392c2.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          progressFull.style.width = 100 * progress + "%";
+        }).then(function () {
+          loading.style.display = "none";
+        }).catch(function (message) {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
