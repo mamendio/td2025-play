@@ -3,7 +3,7 @@
 // - The page itself is network-first, so a new build is picked up whenever you're online;
 //   offline it falls back to the cached copy.
 // - Build files are cache-first (their names change whenever their content does).
-const cacheName = "td2025-" + "0.1.0" + "-02c114f355d423d314f97129f904eaf3.data.unityweb";
+const cacheName = "td2025-" + "0.1.0" + "-dd32adfcd474fad097906c6b0c665de7.data.unityweb";
 const appFiles = [
   "./",
   "index.html",
@@ -11,10 +11,10 @@ const appFiles = [
   "TemplateData/style.css",
   "TemplateData/icon-180.png",
   "TemplateData/icon-512.png",
-  "Build/b4e30ea3067f23a4aab8c624a2d858bb.loader.js",
-  "Build/ce2d3d27103763803c5c6d49913e1510.framework.js.unityweb",
-  "Build/02c114f355d423d314f97129f904eaf3.data.unityweb",
-  "Build/b0810db07f6ddeaff809244cbbd05ac3.wasm.unityweb",
+  "Build/c8c04f5f76cf9dfd8e4b2aba06065f65.loader.js",
+  "Build/1ac2613a628b1f73b1c58ef0ef3eff6d.framework.js.unityweb",
+  "Build/dd32adfcd474fad097906c6b0c665de7.data.unityweb",
+  "Build/aaf0bed09bb7821858634542007af84d.wasm.unityweb",
 ];
 
 self.addEventListener("install", (e) => {
