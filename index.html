@@ -69,9 +69,9 @@
       var buildUrl = "Build";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/1b1b04a5197e22e1b2d1c8749c03435c.data.unityweb",
-        frameworkUrl: buildUrl + "/2b5a3778f31afb8c99f640aba7a21f40.framework.js.unityweb",
-        codeUrl: buildUrl + "/5cf13b666b438c505535cd578686fb7f.wasm.unityweb",
+        dataUrl: buildUrl + "/d206ace9e5b16194b897931f45d7bc8b.data.unityweb",
+        frameworkUrl: buildUrl + "/283b07e648a88df8553f6f8e44720abf.framework.js.unityweb",
+        codeUrl: buildUrl + "/2fc0f8de5154bac96a9b13de17c04edb.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "TowerDefense2025",
@@ -83,7 +83,7 @@
 
       loading.style.display = "flex";
       var script = document.createElement("script");
-      script.src = buildUrl + "/4a99fc3f865fbb1d5650f8354365a7ef.loader.js";
+      script.src = buildUrl + "/1b136ede1df33cf4e46accb416b4ef6b.loader.js";
       script.onload = function () {
         createUnityInstance(canvas, config, function (progress) {
           progressFull.style.width = 100 * progress + "%";
